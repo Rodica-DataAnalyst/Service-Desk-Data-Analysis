@@ -1,10 +1,22 @@
 # Service-Desk-Data-Analysis
-End-to-end Service Desk data analysis project using Excel , Python , SQL Server and Power BI.
+End-to-end analysis of 50,000 IT service desk tickets using Excel, Python (Pandas), SQL Server, and Power BI.
 
 ## Project Overview
 This is an end-to-end Data Analyst portfolio project focused on analyzing Service Desk ticket data.
 
 The project follows a complete data analysis workflow using Excel, Python (Pandas), SQL Server and Power BI, from data quality checks and cleaning to analysis, KPI creation and interactive dashboard development.
+
+## Power BI Dashboard
+
+[![Power BI executive overview showing ticket status, volume trends, categories, and team performance](PowerBI/ServiceDesk_Executive_Overview.jpg)](PowerBI/ServiceDesk_Analytics_Dashboard%20.pdf)
+
+## Key Findings
+
+- **Access & Authentication had the highest ticket volume**, with approximately 7,100 tickets. It is the first category to review for recurring issues and potential self-service improvements.
+- **45,982 of 50,000 tickets (92.0%) were closed** in the dashboard snapshot. Another 191 were still active, including 6 pending and 2 with a current status of Reopened.
+- **Security Operations had the longest average resolution time among teams**, at 147 hours. Network Support handled the highest volume (about 10,200 tickets) and averaged 125 hours to resolve a ticket.
+
+[Source: Power BI dashboard export](PowerBI/ServiceDesk_Analytics_Dashboard%20.pdf)
 
 ## Tools Used
 - Excel – Data exploration and initial data quality checks
@@ -32,6 +44,8 @@ The project follows a complete data analysis workflow using Excel, Python (Panda
 **Data Cleaning:** Removed duplicate records, standardized text fields, and handled missing or inconsistent values using Pandas.
 
 **Data Validation:** Converted datetime columns and verified temporal consistency between ticket creation, first response, resolution, and closure.
+
+**First-response KPI caveat:** The notebook identifies 12 records with a first response timestamp earlier than the ticket opening timestamp and retains those source timestamps because their correct values are unknown. The final SQL query checks for missing timestamps before calculating first-response minutes, so it can return negative values for these records. The PDF export does not establish whether the Power BI measure excludes them.
 
 **Feature Engineering:** Calculated ticket resolution time and first response time in hours to support performance analysis.
 
